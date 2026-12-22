@@ -127,7 +127,7 @@ function R.render(result, attachment, opts)
     if v.nvim_win_is_valid(win) then
       v.nvim_win_close(win, false)
     end
-  end, { buffer = buf, silent = true })
+  end, { buffer = buf, silent = true, desc = "Close attachment preview" })
 
   return { buf = buf, win = win }
 end
