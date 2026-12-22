@@ -411,9 +411,9 @@ local open_draft_buffer = function(draft)
   local draft_filename = draft.eml_path
 
   -- Create new buffer for the draft
-  local buf = v.nvim_create_buf(true, false)
-  v.nvim_win_set_buf(0, buf)
+  v.nvim_win_set_buf(0, v.nvim_create_buf(true, false))
   vim.cmd.edit(vim.fn.fnameescape(draft_filename))
+  local buf = v.nvim_get_current_buf()
 
   -- Set buffer-local variables for metadata and attachments
   v.nvim_buf_set_var(buf, "notmuch_draft_json_path", draft.json_path)
@@ -430,14 +430,16 @@ local open_draft_buffer = function(draft)
   -- Keymap for showing attachment_window
   vim.keymap.set("n", config.options.keymaps.attachment_window, function()
     attach.open_scratch(buf)
-  end, { buffer = true, desc = "Open draft attachment list" })
+  end, { buffer = buf, desc = "Open draft attachment list" })
 
   -- Keymap for sending the email
   vim.keymap.set("n", config.options.keymaps.sendmail, function()
     if confirm_sendmail() then
       send_draft(buf, draft)
     end
-  end, { buffer = true, desc = "Send draft" })
+  end, { buffer = buf, desc = "Send draft" })
+
+  require("notmuch.help").attach(buf, "Draft")
 end
 
 -- Compose a new email

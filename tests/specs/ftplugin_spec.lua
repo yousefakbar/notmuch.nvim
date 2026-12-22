@@ -24,6 +24,7 @@ return {
       H.ok(map_rhs("n", "C", buf), "missing buffer-local C")
       H.ok(map_rhs("n", "D", buf), "missing buffer-local D")
       H.ok(map_rhs("n", "q", buf), "missing buffer-local q")
+      H.ok(map_rhs("n", "g?", buf), "missing buffer-local help mapping")
       for _, m in ipairs(vim.api.nvim_get_keymap("n")) do
         H.ok(m.lhs ~= "<CR>", "ftplugin leaked a global <CR> mapping")
       end
@@ -141,6 +142,7 @@ return {
       H.ok(map_rhs("n", "dd", buf), "missing dd")
       H.ok(map_rhs("x", "d", buf), "missing visual d")
       H.ok(map_rhs("n", "D", buf), "missing D")
+      H.ok(map_rhs("n", "g?", buf), "missing search help mapping")
       local cmds = vim.api.nvim_buf_get_commands(buf, {})
       H.ok(cmds.TagAdd, "missing TagAdd")
       H.eq("+", cmds.TagAdd.nargs)
@@ -299,6 +301,7 @@ return {
       vim.bo.filetype = "mail"
       vim.cmd("runtime ftplugin/mail.lua")
       H.eq(nil, vim.api.nvim_buf_get_commands(plain, {}).TagAdd)
+      H.eq(nil, map_rhs("n", "g?", plain), "ordinary mail should not have Notmuch help")
 
       local thread = vim.api.nvim_create_buf(true, true)
       vim.api.nvim_win_set_buf(0, thread)
@@ -317,6 +320,7 @@ return {
       H.ok(map_rhs("n", "C", thread), "missing compose mapping")
       H.ok(map_rhs("n", "R", thread), "missing reply mapping")
       H.ok(map_rhs("n", "q", thread), "missing close mapping")
+      H.ok(map_rhs("n", "g?", thread), "missing thread help mapping")
       H.ok(map_rhs("n", "+", thread), "missing add-tag mapping")
       H.ok(map_rhs("n", "-", thread), "missing remove-tag mapping")
       H.ok(map_rhs("n", "=", thread), "missing toggle-tag mapping")
@@ -416,6 +420,7 @@ return {
       H.ok(map_rhs("n", "s", buf), "missing s")
       H.ok(map_rhs("n", "o", buf), "missing o")
       H.ok(map_rhs("n", "v", buf), "missing v")
+      H.ok(map_rhs("n", "g?", buf), "missing attachment help mapping")
     end,
   },
   {

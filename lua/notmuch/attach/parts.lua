@@ -221,7 +221,8 @@ function P.get_attachments_from_cursor_msg()
   v.nvim_buf_set_var(0, "mime_parts_list", parts_list)
 
   -- Add hints and output, set filetype, and switch off modifiable
-  v.nvim_buf_set_lines(0, 0, 0, true, { "Hints: v: View | o: Open | s: Save | q: Close", "" })
+  local hints = "Hints: g?: Help | v: View | o: Open | s: Save | q: Close"
+  v.nvim_buf_set_lines(0, 0, 0, true, { hints, "" })
   v.nvim_buf_set_lines(0, -2, -1, true, lines)
   v.nvim_win_set_cursor(0, { 1, 0 })
   vim.bo.filetype = "notmuch-attach"

@@ -17,3 +17,5 @@ vim.keymap.set("n", "D", require("notmuch.send").select_draft, {
   desc = "Open a saved draft",
 })
 vim.keymap.set("n", "%", s.sync_maildir, { buffer = true, desc = "Sync and reindex mail" })
+
+require("notmuch.help").attach(0, "Landing page")

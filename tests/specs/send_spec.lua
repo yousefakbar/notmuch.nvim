@@ -124,6 +124,7 @@ return {
         H.ok(commands.AttachRemove, "missing AttachRemove command")
         H.ok(commands.AttachList, "missing AttachList command")
         H.ok(commands.AttachOpen, "missing AttachOpen command")
+        H.ok(map_callback("n", "g?", main_buf), "missing draft help mapping")
 
         local before_wins = #vim.api.nvim_list_wins()
         local attach_cb = map_callback("n", config.options.keymaps.attachment_window, main_buf)
@@ -135,6 +136,22 @@ return {
           "expected attachment buffer to become current"
         )
         vim.cmd("close")
+      end)
+    end,
+  },
+  {
+    name = "send.open_compose_draft installs help in the reused draft buffer",
+    run = function()
+      with_send_env(function(_, send)
+        send.compose("reopen@example.com")
+        local buf = vim.api.nvim_get_current_buf()
+        local path = vim.api.nvim_buf_get_name(buf)
+        vim.keymap.del("n", "g?", { buffer = buf })
+
+        send.open_compose_draft(path)
+
+        H.eq(buf, vim.api.nvim_get_current_buf())
+        H.ok(map_callback("n", "g?", buf), "missing reopened draft help mapping")
       end)
     end,
   },

@@ -80,3 +80,5 @@ vim.keymap.set("n", "D", require("notmuch.delete").purge_del, {
   desc = "Preview deleted mail",
 })
 vim.keymap.set("n", "o", nm.reverse_sort_threads, { buffer = true, desc = "Reverse sort order" })
+
+require("notmuch.help").attach(0, "Search results")
