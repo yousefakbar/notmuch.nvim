@@ -35,6 +35,7 @@ local spec_files = {
   "tests/specs/attach_incoming_spec.lua",
 
   -- Buffer/UI and integration coverage.
+  "tests/specs/help_spec.lua",
   "tests/specs/init_spec.lua",
   "tests/specs/ftplugin_spec.lua",
 

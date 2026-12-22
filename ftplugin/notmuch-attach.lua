@@ -11,3 +11,5 @@ vim.keymap.set("n", "o", parts.open_attachment_part, {
 vim.keymap.set("n", "s", function()
   require("notmuch.attach.parts").save_attachment_part(nil, true)
 end, { buffer = true, desc = "Save selected MIME part" })
+
+require("notmuch.help").attach(0, "Attachments")

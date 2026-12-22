@@ -33,7 +33,7 @@ return {
       H.eq("notmuch-hello", vim.bo.filetype)
 
       local lines = H.current_lines()
-      H.contains(lines, "Hints:")
+      H.contains(lines, "Hints: g?: Help")
       H.contains(lines, "inbox")
       H.contains(lines, "unread")
     end,
@@ -46,7 +46,7 @@ return {
       H.search_ready()
 
       H.eq("notmuch-threads", vim.bo.filetype)
-      H.contains(H.current_lines(), "Hints:")
+      H.contains(H.current_lines(), "Hints: g?: Help")
       H.ok(#require("notmuch.search").get_state().records > 0)
     end,
   },

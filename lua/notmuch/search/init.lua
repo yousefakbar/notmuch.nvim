@@ -6,7 +6,7 @@ local highlights = require("notmuch.search.highlights")
 local namespace = highlights.namespace
 local initialized = false
 local hints =
-  "Hints: <Enter>: Open | K: Details | r: Refresh | o: Reverse | +/-/=: Tags | dd: Delete | a: Archive | A: Archive+read | %: Sync | q: Close"
+  "Hints: g?: Help | <Enter>: Open | K: Details | r: Refresh | o: Reverse | +/-/=: Tags | dd: Delete | a: Archive | A: Archive+read | %: Sync | q: Close"
 
 local function status_text(state)
   local status = ({

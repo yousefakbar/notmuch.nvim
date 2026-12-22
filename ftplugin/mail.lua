@@ -71,4 +71,6 @@ if vim.startswith(vim.fs.basename(vim.api.nvim_buf_get_name(0)), "thread:") then
     buffer = true,
     desc = "Toggle tags on current message",
   })
+
+  require("notmuch.help").attach(0, "Thread view")
 end

@@ -137,7 +137,7 @@ return {
         H.eq("attachment", parts[4].disposition)
 
         local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
-        H.contains(lines, "Hints: v: View")
+        H.contains(lines, "Hints: g?: Help | v: View")
         H.contains(lines, "?  ID")
         H.contains(lines, "I  1     body (text/plain)")
         H.contains(lines, "I  3     body (text/html)")

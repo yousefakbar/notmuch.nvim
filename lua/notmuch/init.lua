@@ -174,7 +174,7 @@ nm.show_thread = function(s)
 
   -- Insert hint message at the top of the buffer
   local hint_text =
-    "Hints: <Enter>: Toggle fold message | <Tab>: Next message | <S-Tab>: Prev message | q: Close | a: See attachment parts"
+    "Hints: g?: Help | <Enter>: Toggle fold message | <Tab>: Next message | <S-Tab>: Prev message | q: Close | a: See attachment parts"
   v.nvim_buf_set_lines(buf, 0, 0, false, { hint_text, "" })
 
   -- Prepare display, disable modification, and apply initial thread behavior
@@ -248,7 +248,7 @@ nm.show_all_tags = function()
 
   -- Insert help hints at the top of the buffer (prepended, so all_lines shifts by 2)
   local hint_text =
-    "Hints: <Enter>: Show threads | q: Close | r: Refresh | %: Refresh maildir | c: Count messages"
+    "Hints: g?: Help | <Enter>: Show threads | q: Close | r: Refresh | %: Refresh maildir | c: Count messages"
   v.nvim_buf_set_lines(buf, 0, 0, false, { hint_text, "" })
 
   -- After prepending two lines (hints + blank), all_lines[i] is now buffer line (i+2).

@@ -155,7 +155,7 @@ return {
         H.eq(false, vim.bo.modifiable)
         H.eq(thread_buf, tracked_buf)
         H.same({
-          "Hints: <Enter>: Toggle fold message | <Tab>: Next message | <S-Tab>: Prev message | q: Close | a: See attachment parts",
+          "Hints: g?: Help | <Enter>: Toggle fold message | <Tab>: Next message | <S-Tab>: Prev message | q: Close | a: See attachment parts",
           "",
           "Rendered header",
           "id:m1 {{{",
