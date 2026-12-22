@@ -252,10 +252,13 @@ return {
       local old_notify = vim.notify
       local sent_cmd, term_job
       local cmds, notes = {}, {}
-      vim.cmd = function(cmd)
-        table.insert(cmds, cmd)
-        return old_cmd(cmd)
-      end
+      vim.cmd = setmetatable({}, {
+        __index = old_cmd,
+        __call = function(_, cmd)
+          table.insert(cmds, cmd)
+          return old_cmd(cmd)
+        end,
+      })
       vim.notify = function(msg, level)
         table.insert(notes, { msg = msg, level = level })
       end
