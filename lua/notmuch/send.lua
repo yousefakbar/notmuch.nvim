@@ -430,14 +430,14 @@ local open_draft_buffer = function(draft)
   -- Keymap for showing attachment_window
   vim.keymap.set("n", config.options.keymaps.attachment_window, function()
     attach.open_scratch(buf)
-  end, { buffer = true })
+  end, { buffer = true, desc = "Open draft attachment list" })
 
   -- Keymap for sending the email
   vim.keymap.set("n", config.options.keymaps.sendmail, function()
     if confirm_sendmail() then
       send_draft(buf, draft)
     end
-  end, { buffer = true })
+  end, { buffer = true, desc = "Send draft" })
 end
 
 -- Compose a new email
