@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed terminal-mode sync and send tests on Neovim 0.13 by preserving `vim.cmd` method access in the test spies.
+- Retry loading `libnotmuch` from Homebrew on macOS when the system loader cannot find it ([#70](https://github.com/yousefakbar/notmuch.nvim/issues/70)).
 
 ## [0.5.0] - 2026-09-15
 

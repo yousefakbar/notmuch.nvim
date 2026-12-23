@@ -173,6 +173,66 @@ return {
     end,
   },
   {
+    name = "health retries libnotmuch at the Homebrew formula path on macOS",
+    run = function()
+      local attempts = {}
+      local path = "/opt/homebrew/opt/notmuch/lib/libnotmuch.dylib"
+      local ffi = fake_ffi(function(name)
+        table.insert(attempts, name)
+        if name == path then
+          return {}
+        end
+        error("default loader could not find libnotmuch")
+      end)
+      ffi.os = "OSX"
+
+      with_health_environment({
+        ffi = ffi,
+        executables = { brew = "/opt/homebrew/bin/brew" },
+        paths = {},
+        commands = {
+          ["/opt/homebrew/bin/brew\0--prefix\0notmuch"] = {
+            code = 0,
+            stdout = "/opt/homebrew/opt/notmuch\n",
+          },
+        },
+      }, function(records)
+        H.same({ "notmuch", path }, attempts)
+        H.contains(record_text(records), "libnotmuch loaded successfully")
+      end)
+    end,
+  },
+  {
+    name = "health preserves both loader errors when the Homebrew fallback fails",
+    run = function()
+      local ffi = fake_ffi(function(name)
+        if name == "notmuch" then
+          error("default loader could not find libnotmuch")
+        end
+        error("incompatible architecture")
+      end)
+      ffi.os = "OSX"
+
+      with_health_environment({
+        ffi = ffi,
+        executables = { brew = "/usr/local/bin/brew" },
+        paths = {},
+        commands = {
+          ["/usr/local/bin/brew\0--prefix\0notmuch"] = {
+            code = 0,
+            stdout = "/usr/local/opt/notmuch\n",
+          },
+        },
+      }, function(records)
+        local report = record_text(records)
+        H.contains(report, "libnotmuch could not be loaded")
+        H.contains(report, "default loader could not find libnotmuch")
+        H.contains(report, "Homebrew fallback (/usr/local/opt/notmuch/lib/libnotmuch.dylib)")
+        H.contains(report, "incompatible architecture")
+      end)
+    end,
+  },
+  {
     name = "health reports library database identity and optional dependency failures",
     run = function()
       with_health_environment({
