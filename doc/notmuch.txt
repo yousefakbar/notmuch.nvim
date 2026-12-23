@@ -117,6 +117,24 @@ Notmuch~
 
       `Notmuch`: https://notmuchmail.org
 
+macOS Homebrew library troubleshooting~
+                                                *notmuch-homebrew-libnotmuch*
+  If the system loader cannot find `libnotmuch` on macOS, Notmuch.nvim tries
+  the library under the Homebrew formula prefix, provided `brew` is on
+  Neovim's `PATH`. You normally do not need to set a loader variable.
+
+  If `:checkhealth notmuch` says the `notmuch` executable was found but
+  `libnotmuch` could not be loaded, try launching Neovim once from a shell
+  where `brew` is available: >sh
+
+    DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix)/lib${DYLD_FALLBACK_LIBRARY_PATH:+:$DYLD_FALLBACK_LIBRARY_PATH}" nvim
+<
+  This adds Homebrew's library directory for that launch without changing
+  your shell startup files. Run `:checkhealth notmuch` again and look for
+  "libnotmuch loaded successfully". If the library still fails to load,
+  include the health check's loader error and how you launch Neovim when
+  reporting the problem.
+
 w3m (Optional)~
 
   The w3m text-based browser is used for rendering HTML email bodies inline

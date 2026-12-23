@@ -275,7 +275,7 @@ end
 ---@param ffi table
 ---@return userdata|nil library
 local function check_libnotmuch(ffi)
-  local ok, library_or_error = pcall(ffi.load, "notmuch")
+  local ok, library_or_error = pcall(require("notmuch.libnotmuch").load, ffi)
 
   if not ok then
     health.error("libnotmuch could not be loaded", {
