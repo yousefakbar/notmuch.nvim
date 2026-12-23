@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Press `g?` on the landing page or in search results, thread views, attachment lists, and drafts to open a floating guide to the buffer’s Normal and Visual mappings. Temporary bindings such as `DD` in the purge preview appear only while active. ([#75](https://github.com/yousefakbar/notmuch.nvim/issues/75))
 - Structured search results with configurable aligned columns (`search.columns`), semantic extmark highlights, `K` metadata details, and `:NmSearchRedraw`.
 - Added `:checkhealth notmuch` diagnostics:
   - Checks the Neovim version, required APIs, and LuaJIT FFI availability
@@ -26,6 +27,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Replaced the shell-based pipeline with asynchronous `vim.system()` and `vim.uv.fs_unlink()` operations
   - Added file-count confirmation and partial-failure reporting
   - Added reindex validation and safe buffer lifecycle handling
+
+### Fixed
+
+- Fixed terminal-mode sync and send tests on Neovim 0.13 by preserving `vim.cmd` method access in the test spies.
 
 ## [0.5.0] - 2026-09-15
 
