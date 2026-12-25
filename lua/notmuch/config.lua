@@ -69,6 +69,8 @@ C.defaults = function()
     render_html_body = false, -- True means prioritize displaying rendered HTML
     thread_view_mode = "threaded", -- "threaded" | "newest-first" | "oldest-first" - Thread view display mode
     thread_auto_expand = "none", -- "none" | "first" | "all"
+    -- Can also be a function taking vim.b.notmuch_messages as input and returning
+    -- one of the three options
     drafts = {
       folder = vim.fs.joinpath(vim.fn.stdpath("data"), "notmuch.nvim", "drafts"),
       delete_sent = false,
@@ -194,12 +196,14 @@ C.setup = function(opts)
   C.options.search = require("notmuch.search.options").normalize(options.search)
 
   local valid_thread_auto_expand = { none = true, first = true, all = true }
-  if not valid_thread_auto_expand[C.options.thread_auto_expand] then
-    vim.notify(
-      "notmuch.nvim: invalid thread_auto_expand; falling back to 'none'",
-      vim.log.levels.WARN
-    )
-    C.options.thread_auto_expand = "none"
+  if type(C.options.thread_auto_expand) ~= "function" then
+    if not valid_thread_auto_expand[C.options.thread_auto_expand] then
+      vim.notify(
+        "notmuch.nvim: invalid thread_auto_expand; falling back to 'none'",
+        vim.log.levels.WARN
+      )
+      C.options.thread_auto_expand = "none"
+    end
   end
 
   -- If `attach.incoming.cache_dir` is set by user, expand it
