@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Locates the `notmuch` executable, reports its version, and verifies that `libnotmuch` can be loaded
   - Validates the database path and metadata, runs a read-only query, detects CLI/plugin path mismatches, and checks the configured user identity
   - Checks the optional `msmtp`, `mbsync`, and `w3m` integrations according to the active configuration
+- `thread_auto_expand` can now be a function, taking `vim.b.notmuch_messages` as input and dynamically choosing which value (among `"first"`, `"all"` and `"none"`) to select
 
 ### Changed
 

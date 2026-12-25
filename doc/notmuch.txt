@@ -556,6 +556,9 @@ option will be listed with its default value.
   - `"all"`:
     Open every message fold.
 
+  - `fun(table<messages>) -> str`:
+    Choose one of the above dynamically through a function taking vim.b.notmuch_messages (see |notmuch-buffer-variables|) as input
+
   Invalid values produce a warning and fall back to `"none"`.
 
   Default value:
