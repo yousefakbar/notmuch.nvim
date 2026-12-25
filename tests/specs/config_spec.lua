@@ -81,6 +81,10 @@ return {
         table.insert(notes, { msg = msg, level = level })
       end
 
+      local dynamic = function(msgs)
+        return #msgs == 1 and "first" or "none"
+      end
+
       with_mocked_notmuch_config({
         ["database.path"] = "/tmp/notmuch-db",
         ["user.name"] = "Tester",
@@ -88,6 +92,11 @@ return {
       }, function()
         H.eq(true, config.setup({ thread_auto_expand = "all" }))
         H.eq("all", config.options.thread_auto_expand)
+
+        H.eq(true, config.setup({ thread_auto_expand = dynamic }))
+        H.eq(dynamic, config.options.thread_auto_expand)
+        H.eq("first", config.options.thread_auto_expand({ { id = "1" } }))
+        H.eq("none", config.options.thread_auto_expand({ { id = "1" }, { id = "2" } }))
 
         H.eq(true, config.setup({ thread_auto_expand = "invalid" }))
         H.eq("none", config.options.thread_auto_expand)
