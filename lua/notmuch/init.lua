@@ -128,6 +128,9 @@ local function apply_thread_open_behavior()
   end
 
   local mode = config.options.thread_auto_expand
+  if type(mode) == "function" then
+    mode = mode(vim.b.notmuch_messages)
+  end
   if mode == "first" and vim.fn.foldclosed(position) ~= -1 then
     vim.cmd("normal! zo")
   elseif mode == "all" then
