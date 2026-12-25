@@ -196,7 +196,7 @@ C.setup = function(opts)
   C.options.search = require("notmuch.search.options").normalize(options.search)
 
   local valid_thread_auto_expand = { none = true, first = true, all = true }
-  if not type(C.options.thread_auto_expand) == "function" then
+  if type(C.options.thread_auto_expand) ~= "function" then
     if not valid_thread_auto_expand[C.options.thread_auto_expand] then
       vim.notify(
         "notmuch.nvim: invalid thread_auto_expand; falling back to 'none'",
